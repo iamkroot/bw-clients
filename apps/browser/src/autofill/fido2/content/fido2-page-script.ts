@@ -120,6 +120,10 @@ import { Messenger } from "./messaging/messenger";
         return await browserCredentials.create(options);
       }
 
+      if (error && typeof error === "object" && "name" in error && "message" in error) {
+        throw new DOMException((error as any).message, (error as any).name);
+      }
+
       throw error;
     }
   }
@@ -207,6 +211,10 @@ import { Messenger } from "./messaging/messenger";
       ) {
         await waitForFocus();
         return await browserCredentials.get(options);
+      }
+
+      if (error && typeof error === "object" && "name" in error && "message" in error) {
+        throw new DOMException((error as any).message, (error as any).name);
       }
 
       throw error;
